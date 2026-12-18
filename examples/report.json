@@ -17,6 +17,27 @@
       "status": "review"
     }
   ],
-  "note": "Edit for clarity and your own voice. These style signals do not establish authorship or predict detector results.",
-  "revision": "The first deployment failed. I fixed the configuration and the smoke test passed."
+  "note": "Edit for clarity and your own voice. Sentence boundaries are approximate. These style signals do not establish authorship or predict detector results.",
+  "revision": "The first deployment failed. I fixed the configuration and the smoke test passed.",
+  "comparison": {
+    "sentenceLimit": 32,
+    "before": {
+      "words": 21,
+      "sentences": 2,
+      "wordsPerSentence": 11,
+      "longSentences": 0
+    },
+    "after": {
+      "words": 13,
+      "sentences": 2,
+      "wordsPerSentence": 7,
+      "longSentences": 0
+    },
+    "sample": {
+      "words": 15,
+      "sentences": 2,
+      "wordsPerSentence": 8,
+      "longSentences": 0
+    }
+  }
 }

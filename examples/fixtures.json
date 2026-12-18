@@ -1,6 +1,7 @@
 {
   "editor": {
     "draft": "It is important to note that the first deployment failed. In conclusion, I fixed the configuration and the smoke test passed.",
-    "sample": "The server failed to start. I corrected the port and ran the smoke test again."
+    "sample": "The server failed to start. I corrected the port and ran the smoke test again.",
+    "sentenceLimit": 32
   }
 }

@@ -6,14 +6,15 @@ const by=x=>document.getElementById(x),controls=new Map(),status=by('run-status'
 let result=null,example,lastInput=null
 function message(text,error=false){status.textContent=text;status.classList.toggle('error',error)}
 function apply(value){
- for(const spec of fields[id])controls.get(spec.key).value=encode(spec,value[spec.key])
+ for(const spec of fields[id])controls.get(spec.key).value=encode(spec,value[spec.key]??(spec.type==='select'?'mixed':undefined))
  advanced.value=JSON.stringify(value,null,2)
 }
 for(const spec of fields[id]){
  const wrap=elem('div',undefined,'field'),label=elem('label',spec.label)
- const input=elem(spec.type==='number'||spec.max&&spec.max<500?'input':'textarea')
+ const input=elem(spec.type==='select'?'select':spec.type==='number'||spec.max&&spec.max<500?'input':'textarea')
  input.id='input-'+spec.key;label.htmlFor=input.id
- if(spec.type==='number'){input.type='number';input.min='0';input.step='any'}
+ if(spec.type==='select'){for(const [key,value] of Object.entries(spec.options)){const opt=elem('option',value);opt.value=key;input.append(opt)}}
+ else if(spec.type==='number'){input.type='number';input.min=String(spec.min??0);input.max=String(spec.max??120);input.step='1'}
  else{input.maxLength=spec.max||90000;if(input.tagName==='TEXTAREA')input.rows=spec.type==='rows'?6:4}
  wrap.append(label,input);by('fields').append(wrap);controls.set(spec.key,input)
 }
@@ -30,7 +31,18 @@ function resultCard(report){
   const row=elem('div',undefined,'row');row.append(elem('strong',f.title),elem('small',f.status))
   const n=elem('div',undefined,'finding');n.append(row,elem('p',f.detail));output.append(n)
  }
- if(report.revision!==undefined)output.append(elem('h3','Suggested revision'),elem('p',report.revision,'explanation'))
+ if(report.comparison&&lastInput){
+  output.append(elem('h3','Before and after'))
+  const compare=elem('div',undefined,'comparison-grid')
+  const panels=[['Original draft',lastInput.draft,report.comparison.before],['Suggested revision',report.revision,report.comparison.after]]
+  for(const [label,text,stats] of panels){
+   const pane=elem('section',undefined,'comparison-panel')
+   pane.append(elem('h4',label),elem('small',stats.words+' words · '+stats.sentences+' sentences · '+stats.longSentences+' over '+report.comparison.sentenceLimit+' words'),elem('p',text,'explanation'))
+   compare.append(pane)
+  }
+  output.append(compare)
+  if(report.comparison.sample)output.append(elem('p','Voice sample: '+report.comparison.sample.words+' words, '+report.comparison.sample.wordsPerSentence+' words per sentence.','note'))
+ }
  if(report.related?.length)output.append(elem('h3','Related supplied sources'),elem('p',report.related.map(x=>x.title+' ('+x.hits+' terms)').join(' · ')))
  output.append(elem('p',report.note,'note'))
 }

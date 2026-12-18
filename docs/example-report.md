@@ -1,4 +1,4 @@
-# Voice and Clarity Editor: sample analysis
+# Sample analysis
 
 **Input:** [sample fixture](../examples/input.json) · **Raw result:** [JSON report](../examples/report.json)
 
@@ -10,15 +10,24 @@
 | Sample words per sentence | 8 |
 | Flags | 2 |
 
+## Before and after
+
+| Version | Words | Sentences | Long sentences |
+|:--|--:|--:|--:|
+| before | 21 | 2 | 0 |
+| after | 13 | 2 | 0 |
+| sample | 15 | 2 | 0 |
+
+**Suggested revision:** The first deployment failed. I fixed the configuration and the smoke test passed.
+
 ## Findings
 
-| Finding | Status | Detail |
-|:--|:--|:--|
-| It is important to note that | `review` | Consider replacing this opener with the actual point. |
-| In conclusion | `review` | Consider replacing this opener with the actual point. |
+### It is important to note that
 
-## Suggested rewrite
+Consider replacing this opener with the actual point.
 
-The first deployment failed. I fixed the configuration and the smoke test passed.
+### In conclusion
 
-> Edit for clarity and your own voice. These style signals do not establish authorship or predict detector results.
+Consider replacing this opener with the actual point.
+
+> Edit for clarity and your own voice. Sentence boundaries are approximate. These style signals do not establish authorship or predict detector results.
