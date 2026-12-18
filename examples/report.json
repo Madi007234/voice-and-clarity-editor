@@ -1,0 +1,22 @@
+{
+  "headline": "Voice and clarity review",
+  "metrics": {
+    "Words per sentence": 11,
+    "Sample words per sentence": 8,
+    "Flags": 2
+  },
+  "findings": [
+    {
+      "title": "It is important to note that",
+      "detail": "Consider replacing this opener with the actual point.",
+      "status": "review"
+    },
+    {
+      "title": "In conclusion",
+      "detail": "Consider replacing this opener with the actual point.",
+      "status": "review"
+    }
+  ],
+  "note": "Edit for clarity and your own voice. These style signals do not establish authorship or predict detector results.",
+  "revision": "The first deployment failed. I fixed the configuration and the smoke test passed."
+}

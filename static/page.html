@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0c1413">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' ; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Voice and Clarity Editor</title><link rel="stylesheet" href="./style.css"><script type="module" src="./site.js"></script></head>
+<body data-tool="{{ID}}"><header class="top"><a class="brand" href="./"><span class="monogram">A</span> ATLAS <small>WORKFLOW 05</small></a><span class="version">PRIVATE WORKSPACE</span></header>
+<main><section class="mini-hero"><div><p class="eyebrow">{{CATEGORY}} / ATLAS WORKFLOW</p><h1>Voice and Clarity Editor</h1><p class="lede">Cut stock wording without losing your point.</p></div><div class="large-icon" aria-hidden="true">{{ICON}}</div></section>
+<section id="studio"><div class="section-head"><div><p class="eyebrow">BROWSER-LOCAL PROCESSING</p><h2>Workbench</h2></div><p>Inputs stay in this tab unless you use a labeled connector.</p></div>
+<div id="connector"></div>
+<div class="workbench"><div class="inputPane">
+<div class="row"><h3>Input</h3><button id="example" type="button" class="quiet">Load sample</button></div>
+<div id="fields"></div><details><summary>Advanced input (JSON)</summary><label for="payload">Input JSON</label><textarea id="payload" spellcheck="false" rows="10"></textarea><button id="apply-json" class="quiet" type="button">Apply JSON to form</button></details>
+<p id="input-help">The sample is illustrative. Your input is not saved by Atlas.</p><button id="run" class="primary" type="button">Run workflow</button> <button id="explain" class="quiet" type="button">Explain with local Ollama</button></div>
+<div class="outputPane"><div class="row"><h3>Report</h3><button id="export" type="button" class="quiet" disabled>Export JSON</button></div>
+<p id="run-status" role="status">Run the workflow to see the result.</p><div id="report"></div></div></div></section></main>
+<footer><span>VOICE AND CLARITY EDITOR</span><span>Focused tools. No account data collection by Atlas.</span></footer></body></html>
