@@ -53,6 +53,8 @@ This is heuristic feedback rather than a predictive AI-writing detector. Review 
 
 ## Tests
 
+Regression tests also check sentence-length boundaries, Unicode repetitions, and custom CLI and API input.
+
 ```bash
 npm test
 npm run test:coverage
